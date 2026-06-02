@@ -1,0 +1,24 @@
+- name: "登录并获取返回值"
+  steps:
+    - name: "登录获取token"
+      request:
+        method: POST
+        path: "/post"
+        json:
+          username: "admin"
+          password: "123456"
+      extract:
+        token: "json.username"
+      response:
+        status_code: 200
+    
+    - name: "获取返回值"
+      request:
+        method: POST
+        path: "/post"
+        json:
+          username: "${token}"
+          password: 111111
+      response:
+        status_code: 200
+        contains: "admin"
